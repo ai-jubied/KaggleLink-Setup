@@ -1,10 +1,7 @@
 FROM ubuntu:latest
 
-ARG AUTH_KEYS_URL_ARG
-ARG ZROK_TOKEN_ARG
-
-ENV AUTH_KEYS_URL=$AUTH_KEYS_URL_ARG
-ENV ZROK_TOKEN=$ZROK_TOKEN_ARG
+# AUTH_KEYS_URL / SSH_PUBLIC_KEY and ZROK_TOKEN are passed at run time
+# (docker run -e ...), never baked into image layers.
 ENV DEBIAN_FRONTEND=noninteractive
 
 # Install necessary packages in a single layer

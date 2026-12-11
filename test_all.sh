@@ -19,17 +19,17 @@ ZROK_TOKEN="${ZROK_TOKEN:-}"
 echo -e "${BLUE}Validating environment variables:${NC}"
 echo "AUTH_KEYS_URL: ${AUTH_KEYS_URL:-(not set)}"
 echo "SSH_PUBLIC_KEY: ${SSH_PUBLIC_KEY:-(not set)}"
-echo "ZROK_TOKEN: ${ZROK_TOKEN:-(not set)}"
+echo "ZROK_TOKEN: $([ -n "$ZROK_TOKEN" ] && echo "(set)" || echo "(not set)")"
 
 if [ -z "$AUTH_KEYS_URL" ] && [ -z "$SSH_PUBLIC_KEY" ]; then
     echo -e "${RED}Error: Neither AUTH_KEYS_URL nor SSH_PUBLIC_KEY environment variable is set.${NC}"
-    echo "Provide one during 'docker build' using --build-arg AUTH_KEYS_URL_ARG=your_url"
+    echo "Provide one at run time: docker run -e AUTH_KEYS_URL=your_url ..."
     exit 1
 fi
 
 if [ -z "$ZROK_TOKEN" ]; then
     echo -e "${RED}Error: ZROK_TOKEN environment variable is not set.${NC}"
-    echo "Provide it during 'docker build' using --build-arg ZROK_TOKEN_ARG=your_token"
+    echo "Provide it at run time: docker run -e ZROK_TOKEN=your_token ..."
     exit 1
 fi
 
@@ -67,7 +67,7 @@ fi
 # Start zrok for testing
 echo -e "${BLUE}Starting zrok for testing (with 15 second timeout)...${NC}"
 
-echo -e "${BLUE}Enabling zrok with token $ZROK_TOKEN${NC}"
+echo -e "${BLUE}Enabling zrok with the provided token...${NC}"
 "$ZROK_CMD" enable "$ZROK_TOKEN" || {
     echo -e "${RED}Failed to enable zrok with provided token.${NC}"
     exit 1

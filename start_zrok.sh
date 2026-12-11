@@ -126,7 +126,8 @@ else
 fi
 
 sleep 2
-if ! pgrep -f "zrok share" >/dev/null; then
+# Match only the SSH share modes; a code-server 'zrok share public' must not count.
+if ! pgrep -f "zrok share (reserved|private)" >/dev/null; then
     echo -e "${RED}zrok share does not appear to be running. Last log lines:${NC}"
     tail -n 20 "$ZROK_LOG"
     exit 1

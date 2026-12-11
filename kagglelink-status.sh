@@ -32,7 +32,7 @@ else
 fi
 
 # zrok share process
-if pgrep -f "zrok share" >/dev/null; then
+if pgrep -f "zrok share (reserved|private)" >/dev/null; then
     echo -e "zrok tunnel:     ${GREEN}running${NC}"
 else
     echo -e "zrok tunnel:     ${RED}NOT running${NC} - re-run start_zrok.sh"

@@ -11,6 +11,13 @@
 #
 set -euo pipefail
 
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+RED='\033[0;31m'
+BLUE='\033[0;34m'
+BOLD='\033[1m'
+NC='\033[0m'
+
 ZROK_TOKEN=${1:-${ZROK_TOKEN:-}}
 if [ -z "$ZROK_TOKEN" ]; then
     echo -e "${RED}Error:${NC} zrok token required"
@@ -21,13 +28,6 @@ fi
 CODE_PORT=${1:-8080}
 [ $# -gt 0 ] && shift
 WORKSPACE=${1:-$(cat /root/.kagglelink_code_workspace 2>/dev/null || echo /kaggle/working)}
-
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-RED='\033[0;31m'
-BLUE='\033[0;34m'
-BOLD='\033[1m'
-NC='\033[0m'
 
 LOG_DIR="/var/log/kagglelink"
 CODE_LOG="$LOG_DIR/code-server.log"

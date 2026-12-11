@@ -10,7 +10,7 @@ This guide walks you through connecting your local computer to a Kaggle GPU/TPU 
 | :--- | :--- |
 | **Your Public Key** | `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHHYtphBWAlnjHEqYkN9Rq1atILz1Ltu/beWG2+WISzv kaggle_remote_ssh` |
 | **Your Private Key** | `~/.ssh/kaggle_rsa` |
-| **Your zrok Token** | `W6ar2oeKpPSw` |
+| **Your zrok Token** | `<your_zrok_token>` |
 | **Default Tunnel Name** | `kagglelink` |
 | **Local Port** | `9191` |
 
@@ -28,7 +28,7 @@ This guide walks you through connecting your local computer to a Kaggle GPU/TPU 
 Paste this single command into a code cell and click **Run**:
 
 ```bash
-!curl -sS https://raw.githubusercontent.com/ai-jubied/KaggleLink-Setup/main/setup.sh | bash -s -- -f -K "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHHYtphBWAlnjHEqYkN9Rq1atILz1Ltu/beWG2+WISzv kaggle_remote_ssh" -t W6ar2oeKpPSw -F
+!curl -sS https://raw.githubusercontent.com/ai-jubied/KaggleLink-Setup/main/setup.sh | bash -s -- -f -K "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHHYtphBWAlnjHEqYkN9Rq1atILz1Ltu/beWG2+WISzv kaggle_remote_ssh" -t <your_zrok_token> -F
 ```
 
 #### What each flag does:
@@ -104,7 +104,7 @@ If you are away from your main computer and want full VS Code inside Chrome/Safa
 
 1. In your Kaggle cell, add the **`-c`** flag:
    ```bash
-   !curl -sS https://raw.githubusercontent.com/ai-jubied/KaggleLink-Setup/main/setup.sh | bash -s -- -f -K "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHHYtphBWAlnjHEqYkN9Rq1atILz1Ltu/beWG2+WISzv kaggle_remote_ssh" -t W6ar2oeKpPSw -c -F
+   !curl -sS https://raw.githubusercontent.com/ai-jubied/KaggleLink-Setup/main/setup.sh | bash -s -- -f -K "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHHYtphBWAlnjHEqYkN9Rq1atILz1Ltu/beWG2+WISzv kaggle_remote_ssh" -t <your_zrok_token> -c -F
    ```
 2. The script will output a public URL and password:
    ```text
@@ -170,7 +170,7 @@ Once you are connected to Kaggle via SSH or VS Code terminal, you have these hel
   - **Fix:** Refresh your local zrok identity by running in your Mac terminal:
     ```bash
     zrok disable
-    zrok enable W6ar2oeKpPSw
+    zrok enable <your_zrok_token>
     ```
 
 - **Issue: `sshd: no hostkeys available -- exiting`**

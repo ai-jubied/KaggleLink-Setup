@@ -23,11 +23,12 @@ Thank you for your interest in contributing to the KaggleLink project! This docu
 2. **Test your changes:**
    To test your changes, you can build a Docker container:
    ```bash
-   docker build -t kagglelink-test \
-     --build-arg AUTH_KEYS_URL_ARG=your-public-key-url \
-     --build-arg ZROK_TOKEN_ARG=your-zrok-token .
-   
-   docker run -it kagglelink-test
+   docker build -t kagglelink-test .
+
+   docker run -it \
+     -e AUTH_KEYS_URL=your-public-key-url \
+     -e ZROK_TOKEN=your-zrok-token \
+     kagglelink-test
    ```
 
 ## Submitting Changes

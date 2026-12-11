@@ -18,11 +18,9 @@ test:
 		echo "Error: ZROK_TOKEN is not set in your environment."; \
 		exit 1; \
 	fi
-	docker build --build-arg AUTH_KEYS_URL_ARG="$(AUTH_KEYS_URL_ARG)" \
-	             --build-arg ZROK_TOKEN_ARG="$(ZROK_TOKEN_ARG)" \
-	             -t $(IMAGE_NAME) .
+	docker build -t $(IMAGE_NAME) .
 	@echo "Running Docker container $(IMAGE_NAME)..."
-	docker run --rm $(IMAGE_NAME)
+	@docker run --rm -e AUTH_KEYS_URL -e ZROK_TOKEN $(IMAGE_NAME)
 
 clean:
 	@echo "Removing Docker image $(IMAGE_NAME)..."

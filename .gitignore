@@ -66,3 +66,6 @@ volume/
 # Personal settings
 .personal/
 personal_config.sh
+
+# Local credential notes
+access.txt
